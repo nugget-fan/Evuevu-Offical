@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evuevu Official Site</title>
+  <style>
+    :root {
+      --lavender: #f4efff;
+      --lavender-deep: #7c5dfa;
+      --mint: #ecfdf5;
+      --mint-deep: #059669;
+      --peach: #fff3eb;
+      --peach-deep: #ea580c;
+      --surface: #ffffff;
+      --text: #221c35;
+      --muted: #685f84;
+      --border: #e5dcfb;
+      --shadow: 0 12px 28px rgba(108, 76, 185, 0.08);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 8%, var(--peach), transparent 40%),
+        radial-gradient(circle at 90% 12%, var(--mint), transparent 42%),
+        linear-gradient(180deg, var(--lavender) 0%, #fcfbff 100%);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sub {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button, select, input, textarea {
+      font: inherit;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: #f9f6ff;
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      background: #efe8ff;
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, #7c5dfa, #ec4899);
+      color: #fff;
+      border: none;
+    }
+
+    button.mint-btn {
+      background: #d1fae5;
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+
+    button.peach-btn {
+      background: #ffedd5;
+      border-color: #fdba74;
+      color: #9a3412;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+    }
+
+    .auth-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #f9f6ff;
+      border: 1px solid var(--border);
+    }
+
+    .auth-bar input {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      min-width: 190px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field input, .field textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fcfaff;
+      color: var(--text);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 16px;
+    }
+
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cover {
+      height: 112px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #e9d5ff, #d1fae5, #ffedd5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #3b2667;
+      overflow: hidden;
+    }
+
+    .cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .pill {
+      background: #f3e8ff;
+      color: #6b21a8;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.76rem;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nick-box {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f5f0ff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    .log {
+      margin-top: 12px;
+      background: #1b1729;
+      color: #e9d5ff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      max-height: 160px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    .status-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1 id="titleEl">Evuevu Official Site</h1>
+        <p class="sub" id="subtitleEl">Каталог приложений и сборок APK</p>
+      </div>
+      <div class="toolbar">
+        <select id="langSelect" aria-label="Language">
+          <option value="ru" selected>RU</option>
+          <option value="en">EN</option>
+          <option value="ko">KO</option>
+        </select>
+        <button type="button" class="mint-btn" id="nickBtn">Ник</button>
+        <button type="button" class="peach-btn" id="ownerToggleBtn">Режим владельца</button>
+      </div>
+    </header>
+
+    <section class="panel hidden" id="ownerPanel">
+      <h2 id="ownerHeading">Режим владельца</h2>
+
+      <div class="auth-bar" id="authBox">
+        <label for="ownerPassInput" id="lblPass" style="font-weight:600; color:var(--muted);">Пароль владельца:</label>
+        <input id="ownerPassInput" type="password" autocomplete="current-password" />
+        <button type="button" class="primary" id="unlockBtn">Войти</button>
+        <span class="status-note" id="passHint">Задай свой пароль при первом входе и запомни его.</span>
+      </div>
+
+      <div id="ownerControls" class="hidden">
+        <div class="grid-2">
+          <form id="appForm">
+            <div class="field">
+              <label for="appName" id="lblName">Название приложения</label>
+              <input id="appName" type="text" placeholder="Название приложения" required />
+            </div>
+            <div class="field">
+              <label for="appVer" id="lblVer">Версия / платформа</label>
+              <input id="appVer" type="text" value="v1.0 • Android (.apk)" />
+            </div>
+            <div class="field">
+              <label for="appLink" id="lblLink">Прямая ссылка на .apk</label>
+              <input id="appLink" type="url" placeholder="https://..." />
+            </div>
+            <div class="field">
+              <label for="appFile" id="lblFile">Файл сборки (.apk)</label>
+              <input id="appFile" type="file" accept=".apk,application/vnd.android.package-archive,*/*" />
+            </div>
+            <div class="field">
+              <label for="appCover" id="lblCover">Обложка (изображение)</label>
+              <input id="appCover" type="file" accept="image/*" />
+            </div>
+            <div class="row">
+              <button type="submit" class="primary" id="saveAppBtn">Добавить в каталог</button>
+              <button type="button" id="exportJsonBtn">Экспорт JSON</button>
+              <button type="button" id="importJsonBtn">Импорт JSON</button>
+              <input type="file" id="jsonFileInput" accept=".json,application/json" class="hidden" />
+            </div>
+          </form>
+
+          <div>
+            <div class="row">
+              <button type="button" class="peach-btn" id="clearCatalogBtn">Очистить каталог</button>
+              <button type="button" id="lockOwnerBtn">Скрыть панель</button>
+            </div>
+
+            <div class="nick-box">
+              <span id="nickValue">Evuevu_Pop_26</span>
+              <button type="button" id="copyNickBtn" style="padding:5px 10px; font-size:0.8rem;">Копировать</button>
+            </div>
+
+            <div class="log" id="logBox">[OK] Режим владельца открыт.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="row" style="justify-content:space-between; margin-bottom:14px;">
+        <h2 id="catalogHeading" style="margin:0;">Приложения</h2>
+        <input id="searchInput" type="search" placeholder="Поиск..." style="padding:9px 14px; border-radius:12px; border:1px solid var(--border); min-width:220px;" />
+      </div>
+      <div class="cards" id="cardsGrid"></div>
+    </section>
+  </div>
+
+  <script>
+    const ITEMS_KEY = "evuevu_catalog_items_v1";
+    const PASS_HASH_KEY = "evuevu_owner_pass_hash_v1";
+    const blobs = new Map();
+
+    const i18n = {
+      ru: {
+        title: "Evuevu Official Site",
+        subtitle: "Каталог приложений и сборок APK",
+        nickBtn: "Ник",
+        ownerBtn: "Режим владельца",
+        ownerHeading: "Режим владельца",
+        lblPass: "Пароль владельца:",
+        unlockBtn: "Войти",
+        passHintFirst: "Придумай и введи пароль владельца, чтобы открыть доступ.",
+        passHintSaved: "Введи пароль владельца, который задала ранее.",
+        lblName: "Название приложения",
+        lblVer: "Версия / платформа",
+        lblLink: "Прямая ссылка на .apk",
+        lblFile: "Файл сборки (.apk)",
+        lblCover: "Обложка (изображение)",
+        saveAppBtn: "Добавить в каталог",
+        exportJsonBtn: "Экспорт JSON",
+        importJsonBtn: "Импорт JSON",
+        lockOwnerBtn: "Скрыть панель",
+        clearCatalogBtn: "Очистить каталог",
+        catalogHeading: "Приложения",
+        searchPlaceholder: "Поиск...",
+        download: "Скачать APK",
+        edit: "Изменить",
+        del: "Удалить",
+        empty: "Карточек пока нет."
+      },
+      en: {
+        title: "Evuevu Official Site",
+        subtitle: "App and APK build catalog",
+        nickBtn: "Nick",
+        ownerBtn: "Owner Mode",
+        ownerHeading: "Owner Mode",
+        lblPass: "Owner password:",
+        unlockBtn: "Unlock",
+        passHintFirst: "Enter a new owner password to set it up.",
+        passHintSaved: "Enter your saved owner password.",
+        lblName: "App Name",
+        lblVer: "Version / Platform",
+        lblLink: "Direct .apk Link",
+        lblFile: "Build File (.apk)",
+        lblCover: "Cover Image",
+        saveAppBtn: "Add to Catalog",
+        exportJsonBtn: "Export JSON",
+        importJsonBtn: "Import JSON",
+        lockOwnerBtn: "Hide Panel",
+        clearCatalogBtn: "Clear Catalog",
+        catalogHeading: "Apps",
+        searchPlaceholder: "Search...",
+        download: "Download APK",
+        edit: "Edit",
+        del: "Delete",
+        empty: "No cards yet."
+      },
+      ko: {
+        title: "Evuevu Official Site",
+        subtitle: "앱 및 APK 빌드 카탈로그",
+        nickBtn: "닉네임",
+        ownerBtn: "소유자 모드",
+        ownerHeading: "소유자 모드",
+        lblPass: "소유자 비밀번호:",
+        unlockBtn: "확인",
+        passHintFirst: "사용할 소유자 비밀번호를 입력해 설정하세요.",
+        passHintSaved: "설정한 소유자 비밀번호를 입력하세요.",
+        lblName: "앱 이름",
+        lblVer: "버전 / 플랫폼",
+        lblLink: ".apk 직접 링크",
+        lblFile: "빌드 파일 (.apk)",
+        lblCover: "커버 이미지",
+        saveAppBtn: "목록에 추가",
+        exportJsonBtn: "JSON 내보내기",
+        importJsonBtn: "JSON 가져오기",
+        lockOwnerBtn: "패널 숨기기",
+        clearCatalogBtn: "목록 비우기",
+        catalogHeading: "앱 목록",
+        searchPlaceholder: "검색...",
+        download: "APK 다운로드",
+        edit: "수정",
+        del: "삭제",
+        empty: "카드가 없습니다."
+      }
+    };
+
+    let lang = "ru";
+    let panelVisible = false;
+    let unlocked = false;
+    let editingId = null;
+    let items = loadItems();
+
+    function log(msg) {
+      const box = document.getElementById("logBox");
+      if (!box) return;
+      const ts = new Date().toLocaleTimeString();
+      box.textContent += `
+[${ts}] ${msg}`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function hashPassword(value) {
+      if (window.crypto && window.crypto.subtle) {
+        const enc = new TextEncoder().encode(value);
+        const buf = await window.crypto.subtle.digest("SHA-256", enc);
+        return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+      return btoa(unescape(encodeURIComponent(value)));
+    }
+
+    function hasSavedPassword() {
+      try {
+        return Boolean(localStorage.getItem(PASS_HASH_KEY));
+      } catch {
+        return false;
+      }
+    }
+
+    function updateAuthUI() {
+      const t = i18n[lang];
+      const passHint = document.getElementById("passHint");
+      const unlockBtn = document.getElementById("unlockBtn");
+      const authBox = document.getElementById("authBox");
+      const ownerControls = document.getElementById("ownerControls");
+
+      authBox.classList.toggle("hidden", unlocked);
+      ownerControls.classList.toggle("hidden", !unlocked);
+      passHint.textContent = hasSavedPassword() ? t.passHintSaved : t.passHintFirst;
+      unlockBtn.textContent = hasSavedPassword() ? t.unlockBtn : (lang === "ru" ? "Задать и войти" : lang === "ko" ? "설정 및 열기" : "Set & Unlock");
+    }
+
+    function loadItems() {
+      try {
+        const raw = localStorage.getItem(ITEMS_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveItems() {
+      try {
+        localStorage.setItem(ITEMS_KEY, JSON.stringify(items));
+      } catch {
+        log("Ошибка сохранения в localStorage.");
+      }
+    }
+
+    function formatSize(bytes) {
+      if (!bytes && bytes !== 0) return "";
+      if (bytes < 1024) return bytes + " B";
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+      return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+    }
+
+    function triggerDownload(blob, fileName) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function downloadApp(item) {
+      if (blobs.has(item.id)) {
+        const file = blobs.get(item.id);
+        triggerDownload(file, item.fileName || file.name || (item.name + ".apk"));
+        log("Скачан файл: " + item.name);
+        return;
+      }
+      if (item.url) {
+        window.open(item.url, "_blank", "noopener,noreferrer");
+        log("Открыта ссылка: " + item.url);
+        return;
+      }
+      log("Файл или ссылка не привязаны: " + item.name);
+    }
+
+    function readDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+    }
+
+    function render() {
+      const t = i18n[lang];
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("cardsGrid");
+
+      const list = items.filter((it) =>
+        it.name.toLowerCase().includes(q) ||
+        (it.version || "").toLowerCase().includes(q) ||
+        (it.fileName || "").toLowerCase().includes(q)
+      );
+
+      grid.innerHTML = "";
+      if (!list.length) {
+        grid.innerHTML = `<div style="color:var(--muted);">${t.empty}</div>`;
+        return;
+      }
+
+      list.forEach((it) => {
+        const card = document.createElement("article");
+        card.className = "app-card";
+
+        const cover = document.createElement("div");
+        cover.className = "cover";
+        if (it.coverDataUrl) {
+          const img = document.createElement("img");
+          img.src = it.coverDataUrl;
+          img.alt = it.name;
+          cover.appendChild(img);
+        } else {
+          cover.textContent = it.name;
+        }
+
+        const title = document.createElement("div");
+        title.style.fontWeight = "700";
+        title.style.fontSize = "1.06rem";
+        title.textContent = it.name;
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+
+        const pill = document.createElement("span");
+        pill.className = "pill";
+        pill.textContent = it.version || "Android (.apk)";
+        meta.appendChild(pill);
+
+        if (it.fileName) {
+          const fn = document.createElement("span");
+          fn.textContent = it.fileSize ? `${it.fileName} (${formatSize(it.fileSize)})` : it.fileName;
+          meta.appendChild(fn);
+        }
+
+        if (it.url) {
+          const linkTag = document.createElement("span");
+          linkTag.textContent = "URL ✓";
+          meta.appendChild(linkTag);
+        }
+
+        const btns = document.createElement("div");
+        btns.className = "row";
+
+        const dl = document.createElement("button");
+        dl.type = "button";
+        dl.className = "primary";
+        dl.textContent = t.download;
+        dl.addEventListener("click", () => downloadApp(it));
+        btns.appendChild(dl);
+
+        if (panelVisible && unlocked) {
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.textContent = t.edit;
+          editBtn.addEventListener("click", () => {
+            editingId = it.id;
+            document.getElementById("appName").value = it.name;
+            document.getElementById("appVer").value = it.version || "";
+            document.getElementById("appLink").value = it.url || "";
+            document.getElementById("saveAppBtn").textContent = "Сохранить карточку";
+            log("Редактирование: " + it.name);
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.textContent = t.del;
+          delBtn.addEventListener("click", () => {
+            items = items.filter((x) => x.id !== it.id);
+            blobs.delete(it.id);
+            saveItems();
+            render();
+            log("Удалено: " + it.name);
+          });
+
+          btns.appendChild(editBtn);
+          btns.appendChild(delBtn);
+        }
+
+        card.appendChild(cover);
+        card.appendChild(title);
+        card.appendChild(meta);
+        card.appendChild(btns);
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("ownerToggleBtn").addEventListener("click", () => {
+      panelVisible = !panelVisible;
+      document.getElementById("ownerPanel").classList.toggle("hidden", !panelVisible);
+      updateAuthUI();
+      if (panelVisible && !unlocked) {
+        document.getElementById("ownerPassInput").focus();
+      }
+      render();
+    });
+
+    document.getElementById("unlockBtn").addEventListener("click", async () => {
+      const input = document.getElementById("ownerPassInput");
+      const val = input.value;
+      if (!val) {
+        input.focus();
+        return;
+      }
+      const digest = await hashPassword(val);
+      const savedHash = localStorage.getItem(PASS_HASH_KEY);
+      if (!savedHash) {
+        localStorage.setItem(PASS_HASH_KEY, digest);
+        unlocked = true;
+        input.value = "";
+        updateAuthUI();
+        render();
+        log("Пароль владельца сохранён.");
+        return;
+      }
+      if (digest === savedHash) {
+        unlocked = true;
+        input.value = "";
+        updateAuthUI();
+        render();
+        log("Доступ в режим владельца открыт.");
+      } else {
+        input.value = "";
+        input.focus();
+        alert(lang === "ru" ? "Неверный пароль." : lang === "ko" ? "비밀번호가 올바르지 않습니다." : "Incorrect password.");
+      }
+    });
+
+    document.getElementById("ownerPassInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("unlockBtn").click();
+      }
+    });
+
+    document.getElementById("lockOwnerBtn").addEventListener("click", () => {
+      panelVisible = false;
+      unlocked = false;
+      editingId = null;
+      document.getElementById("saveAppBtn").textContent = i18n[lang].saveAppBtn;
+      document.getElementById("ownerPanel").classList.add("hidden");
+      updateAuthUI();
+      render();
+    });
+
+    document.getElementById("appForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!panelVisible || !unlocked) return;
+
+      const name = document.getElementById("appName").value.trim();
+      if (!name) return;
+
+      const version = document.getElementById("appVer").value.trim() || "v1.0 • Android (.apk)";
+      const url = document.getElementById("appLink").value.trim();
+      const fileEl = document.getElementById("appFile");
+      const coverEl = document.getElementById("appCover");
+
+      const existing = editingId ? items.find((x) => x.id === editingId) : null;
+      const id = existing ? existing.id : ("app_" + Date.now());
+
+      let fileName = existing ? existing.fileName : "";
+      let fileSize = existing ? existing.fileSize : 0;
+      if (fileEl.files && fileEl.files[0]) {
+        const f = fileEl.files[0];
+        fileName = f.name;
+        fileSize = f.size;
+        blobs.set(id, f);
+      }
+
+      let coverDataUrl = existing ? existing.coverDataUrl : "";
+      if (coverEl.files && coverEl.files[0]) {
+        try {
+          coverDataUrl = await readDataUrl(coverEl.files[0]);
+        } catch {
+          log("Не удалось прочитать обложку.");
+        }
+      }
+
+      const record = { id, name, version, url, fileName, fileSize, coverDataUrl };
+      if (existing) {
+        items = items.map((x) => (x.id === id ? record : x));
+        log("Обновлено: " + name);
+      } else {
+        items.unshift(record);
+        log("Добавлено: " + name);
+      }
+
+      editingId = null;
+      document.getElementById("saveAppBtn").textContent = i18n[lang].saveAppBtn;
+      e.target.reset();
+      document.getElementById("appVer").value = "v1.0 • Android (.apk)";
+      saveItems();
+      render();
+    });
+
+    document.getElementById("clearCatalogBtn").addEventListener("click", () => {
+      items = [];
+      blobs.clear();
+      saveItems();
+      render();
+      log("Каталог очищен.");
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const jsonBlob = new Blob([JSON.stringify(items, null, 2)], { type: "application/json" });
+      triggerDownload(jsonBlob, "evuevu-catalog.json");
+      log("Экспортирован evuevu-catalog.json.");
+    });
+
+    document.getElementById("importJsonBtn").addEventListener("click", () => {
+      document.getElementById("jsonFileInput").click();
+    });
+
+    document.getElementById("jsonFileInput").addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        if (!Array.isArray(data)) throw new Error("Invalid JSON");
+        items = data;
+        saveItems();
+        render();
+        log("Импортирован каталог из " + file.name);
+      } catch {
+        log("Ошибка импорта JSON.");
+      }
+      e.target.value = "";
+    });
+
+    document.getElementById("nickBtn").addEventListener("click", () => {
+      const prefixes = ["Evuevu", "Pop", "Star", "Mint", "Wave", "Berry"];
+      const suffixes = ["App", "Lab", "Wave", "Berry", "Play", "Core"];
+      const n = Math.floor(10 + Math.random() * 89);
+      const nick = `${prefixes[Math.floor(Math.random() * prefixes.length)]}_${suffixes[Math.floor(Math.random() * suffixes.length)]}_${n}`;
+      document.getElementById("nickValue").textContent = nick;
+      log("Новый ник: " + nick);
+    });
+
+    document.getElementById("copyNickBtn").addEventListener("click", async () => {
+      const nick = document.getElementById("nickValue").textContent;
+      try {
+        await navigator.clipboard.writeText(nick);
+        log("Ник скопирован: " + nick);
+      } catch {
+        log("Ник: " + nick);
+      }
+    });
+
+    document.getElementById("searchInput").addEventListener("input", render);
+
+    document.getElementById("langSelect").addEventListener("change", (e) => {
+      lang = e.target.value;
+      const t = i18n[lang];
+      document.getElementById("titleEl").textContent = t.title;
+      document.getElementById("subtitleEl").textContent = t.subtitle;
+      document.getElementById("nickBtn").textContent = t.nickBtn;
+      document.getElementById("ownerToggleBtn").textContent = t.ownerBtn;
+      document.getElementById("ownerHeading").textContent = t.ownerHeading;
+      document.getElementById("lblPass").textContent = t.lblPass;
+      document.getElementById("lblName").textContent = t.lblName;
+      document.getElementById("lblVer").textContent = t.lblVer;
+      document.getElementById("lblLink").textContent = t.lblLink;
+      document.getElementById("lblFile").textContent = t.lblFile;
+      document.getElementById("lblCover").textContent = t.lblCover;
+      document.getElementById("saveAppBtn").textContent = editingId ? "Сохранить" : t.saveAppBtn;
+      document.getElementById("exportJsonBtn").textContent = t.exportJsonBtn;
+      document.getElementById("importJsonBtn").textContent = t.importJsonBtn;
+      document.getElementById("lockOwnerBtn").textContent = t.lockOwnerBtn;
+      document.getElementById("clearCatalogBtn").textContent = t.clearCatalogBtn;
+      document.getElementById("catalogHeading").textContent = t.catalogHeading;
+      document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+      updateAuthUI();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
